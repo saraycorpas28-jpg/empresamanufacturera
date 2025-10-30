@@ -23,10 +23,17 @@
             width: 80%;
             max-width: 400px;
         }
-        .mensaje {
-            font-weight: bold;
-            padding: 20px;
-            border-radius: 8px;
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+        }
+        th {
+            background-color: #e8e8e8;
         }
         .bajo {
             color: darkred;
@@ -41,6 +48,7 @@
 </head>
 <body>
     <h1>Control de producción de la empresa</h1>
+
     <script>
         let nombre = prompt("Ingrese el nombre del operario:");
         let dias = [];
@@ -51,8 +59,7 @@
 
         while (continuar.toLowerCase() === "si") {
             alert("Día " + numeroDia);
-            
-            // Pide producto cada día
+
             let producto = prompt("Ingrese el tipo de componente: (A, B o C):");
             let costoUnitario;
 
@@ -79,28 +86,35 @@
         let rendimiento;
         let claseRendi;
         if (totalPiezas < 50) {
-            rendimiento = "Bajo rendimiento ";
+            rendimiento = "Bajo rendimiento";
             claseRendi = "bajo";
         } else if (totalPiezas <= 100) {
-            rendimiento = "Rendimiento aceptable ";
+            rendimiento = "Rendimiento aceptable";
             claseRendi = "aceptable";
         } else {
-            rendimiento = "Rendimiento excelente ";
+            rendimiento = "Rendimiento excelente";
             claseRendi = "excelente";
         }
 
-        // Mostrar resultados
+        // Mostrar resultados en tabla limpia
         document.write('<div class="resumen">');
-        document.write("<p><strong>Operario:</strong> " + nombre + "</p>");
+        document.write("<h2>Resumen de Producción</h2>");
+        document.write('<table>');
+        document.write('<tr><th colspan="4">Operario: ' + nombre + '</th></tr>');
+        document.write('<tr><th>Día</th><th>Producto</th><th>Piezas</th><th>Costo Unitario</th></tr>');
 
         for (let i = 0; i < dias.length; i++) {
-            document.write("<p>Día " + (i+1) + ": " + dias[i].piezas + " piezas — Producto " + dias[i].producto + " — Costo $"+ dias[i].costo.toLocaleString() +"</p>");
+            document.write(
+                "<tr><td>" + (i + 1) + "</td><td>" + dias[i].producto + "</td><td>" + dias[i].piezas + "</td><td>$" + dias[i].costo + "</td></tr>"
+            );
         }
 
-        document.write("<p><strong>Total de piezas producidas:</strong> " + totalPiezas + "</p>");
-        document.write("<p><strong>Costo total de producción:</strong> $" + costoTotal.toLocaleString() + "</p>");
-        document.write('<p class="' + claseRendi + '"><strong>' + rendimiento + '</strong></p>');
+        document.write('<tr><th colspan="2">Total de piezas</th><td colspan="2">' + totalPiezas + '</td></tr>');
+        document.write('<tr><th colspan="2">Costo total de producción</th><td colspan="2">$' + costoTotal + '</td></tr>');
+        document.write('<tr><th colspan="4" class="' + claseRendi + '">' + rendimiento + '</th></tr>');
+        document.write("</table>");
         document.write("</div>");
     </script>
 </body>
 </html>
+

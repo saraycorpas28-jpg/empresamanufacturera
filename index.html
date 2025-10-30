@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de producción</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #000666;
+            text-align: center;
+        }
+        .resumen {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin: 20px auto;
+            width: 80%;
+            max-width: 400px;
+        }
+        .mensaje {
+            font-weight: bold;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .bajo {
+            color: darkred;
+        }
+        .aceptable {
+            color: orange;
+        }
+        .excelente {
+            color: green;
+        }
+    </style>
+</head>
+    <body>
+    <h1> control de produccion de la empresa</h1>
+    <script>
+        let nombre= prompt("ingrese el nombre del operario: ");
+        let producto = prompt("ingrese el tipo de producto (A, B, C): ");
+        let costoUnitario;
+
+        switch(producto.toUpperCase()){
+            case "A":costoUnitario = 5000; break;
+            case "B":costoUnitario = 7000; break;
+            case "C":costoUnitario = 1000; break;
+            default: costoUnitario = 0; alert("Producto no valido"); break;
+        }
+        let dias = [];
+        let continuar = "si";
+
+        while (continuar === "si"){
+            let piezasdiarias = parseInt(prompt("ingrese la cantidad de piezas producidas en el dia: "));
+            dias.push(piezasdiarias);
+            continuar = prompt("desea registrar otro dia? (si/no)");
+        }
+        let total = 0;
+        for(let i = 0; i< dias.length; i++){
+            total +=dias[i];
+        }
+
+        let rendimiento;
+        if(total < 50){
+            rendimiento = "bajo";
+        } else if (total <= 100){
+            rendimiento = "aceptable";
+        } else {
+            rendimiento = "excelente";
+        }
+
+        let pago = total * costoUnitario;
+        document.write('<div class="resumen">');
+        document.write("<p>Operario: " + nombre + "</p>");
+        document.write("<p>Tipo de producto: " + producto.toUpperCase() + "</p>");
+
+        for (let i = 0; i < dias.length; i++) {
+    document.write("<p>Día " + (i+1) + ": " + dias[i] + " piezas</p>");
+         }
+
+        document.write("<p>Total de piezas producidas: " + total + "</p>");
+        document.write("<p>costo Unitario:" + costoUnitario + "</p>");
+        document.write("<p>costo total de produccion:" + pago + "</p>");
+        document.write('<p class="' + rendimiento + '">Rendimiento: ' + rendimiento + '</p>');
+        document.write("</div>");
+
+
+
+
+
+    </script>
+    
+</body>
+</html>

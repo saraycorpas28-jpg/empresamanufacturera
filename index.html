@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,61 +39,68 @@
         }
     </style>
 </head>
-    <body>
-    <h1> control de produccion de la empresa</h1>
+<body>
+    <h1>Control de producción de la empresa</h1>
     <script>
-        let nombre= prompt("ingrese el nombre del operario: ");
-        let producto = prompt("ingrese el tipo de producto (A, B, C): ");
-        let costoUnitario;
-
-        switch(producto.toUpperCase()){
-            case "A":costoUnitario = 5000; break;
-            case "B":costoUnitario = 7000; break;
-            case "C":costoUnitario = 1000; break;
-            default: costoUnitario = 0; alert("Producto no valido"); break;
-        }
+        let nombre = prompt("Ingrese el nombre del operario:");
         let dias = [];
         let continuar = "si";
+        let totalPiezas = 0;
+        let costoTotal = 0;
+        let numeroDia = 1;
 
-        while (continuar === "si"){
-            let piezasdiarias = parseInt(prompt("ingrese la cantidad de piezas producidas en el dia: "));
-            dias.push(piezasdiarias);
-            continuar = prompt("desea registrar otro dia? (si/no)");
-        }
-        let total = 0;
-        for(let i = 0; i< dias.length; i++){
-            total +=dias[i];
+        while (continuar.toLowerCase() === "si") {
+            alert("Día " + numeroDia);
+            
+            // Pide producto cada día
+            let producto = prompt("Ingrese el tipo de componente: (A, B o C):");
+            let costoUnitario;
+
+            switch (producto.toUpperCase()) {
+                case "A": costoUnitario = 5000; break;
+                case "B": costoUnitario = 7000; break;
+                case "C": costoUnitario = 10000; break;
+                default: 
+                    alert("Producto no válido. Se asignará costo 0");
+                    costoUnitario = 0;
+            }
+
+            let piezas = parseInt(prompt("Ingrese la cantidad de piezas producidas hoy:"));
+            dias.push({ producto: producto.toUpperCase(), piezas: piezas, costo: costoUnitario });
+
+            totalPiezas += piezas;
+            costoTotal += piezas * costoUnitario;
+
+            continuar = prompt("¿Desea registrar otro día? (si/no)");
+            numeroDia++;
         }
 
+        // Calcular rendimiento
         let rendimiento;
-        if(total < 50){
-            rendimiento = "bajo";
-        } else if (total <= 100){
-            rendimiento = "aceptable";
+        let claseRendi;
+        if (totalPiezas < 50) {
+            rendimiento = "Bajo rendimiento ";
+            claseRendi = "bajo";
+        } else if (totalPiezas <= 100) {
+            rendimiento = "Rendimiento aceptable ";
+            claseRendi = "aceptable";
         } else {
-            rendimiento = "excelente";
+            rendimiento = "Rendimiento excelente ";
+            claseRendi = "excelente";
         }
 
-        let pago = total * costoUnitario;
+        // Mostrar resultados
         document.write('<div class="resumen">');
-        document.write("<p>Operario: " + nombre + "</p>");
-        document.write("<p>Tipo de producto: " + producto.toUpperCase() + "</p>");
+        document.write("<p><strong>Operario:</strong> " + nombre + "</p>");
 
         for (let i = 0; i < dias.length; i++) {
-    document.write("<p>Día " + (i+1) + ": " + dias[i] + " piezas</p>");
-         }
+            document.write("<p>Día " + (i+1) + ": " + dias[i].piezas + " piezas — Producto " + dias[i].producto + " — Costo $"+ dias[i].costo.toLocaleString() +"</p>");
+        }
 
-        document.write("<p>Total de piezas producidas: " + total + "</p>");
-        document.write("<p>costo Unitario:" + costoUnitario + "</p>");
-        document.write("<p>costo total de produccion:" + pago + "</p>");
-        document.write('<p class="' + rendimiento + '">Rendimiento: ' + rendimiento + '</p>');
+        document.write("<p><strong>Total de piezas producidas:</strong> " + totalPiezas + "</p>");
+        document.write("<p><strong>Costo total de producción:</strong> $" + costoTotal.toLocaleString() + "</p>");
+        document.write('<p class="' + claseRendi + '"><strong>' + rendimiento + '</strong></p>');
         document.write("</div>");
-
-
-
-
-
     </script>
-    
 </body>
 </html>
